@@ -1,682 +1,603 @@
- taking on more responsibility
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <base href="https://krc31182.github.io/Kenneth.Condit.Portfolio/">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kenneth R. Condit Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <title>Kenneth R. Condit | Solutions Architect</title>
+    <meta name="description" content="Kenneth R. Condit: solutions architect building business systems on Microsoft Power Platform, Dataverse, SAP, and Salesforce.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #2c3e50; 
-            --secondary-color: #34495e; 
-            --accent-color: #e74c3c; 
-            --background-color: #1a252f; 
-            --text-color: #000000; 
-            --header-background: #17202a; 
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #e74c3c;
+            --accent-dark: #c0392b;
+            --background-color: #1a252f;
+            --header-background: #17202a;
+            --card: #ffffff;
+            --text: #1f2a35;
+            --muted: #5d6d7e;
+            --chip: #eef2f5;
         }
-        
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: 'Raleway', sans-serif; 
+            font-family: 'Raleway', sans-serif;
             line-height: 1.6;
-            color: var(--text-color);
+            color: var(--text);
             margin: 0;
-            padding: 0;
             background-color: var(--background-color);
         }
-        
+
         .container {
-            width: 80%;
+            width: 88%;
+            max-width: 1100px;
             margin: auto;
-            overflow: hidden;
-            padding: 0 20px;
         }
-        
+
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* ---------- Header ---------- */
         header {
             background: var(--header-background);
             color: #ffffff;
-            padding: 20px 0;
-            border-bottom: var(--secondary-color) 3px solid;
+            padding: 24px 0;
+            border-bottom: 3px solid var(--secondary-color);
         }
-        
+
         header .container {
             display: flex;
             align-items: center;
-            justify-content: space-between; 
+            justify-content: space-between;
+            gap: 24px;
         }
-        
-        header .name-and-title {
-            display: flex;
-            flex-direction: column;
-            font-family: 'Roboto', sans-serif; 
-        }
-        
+
         @keyframes shine {
-            0% {
-                background-position: -100%;
-            }
-            100% {
-                background-position: 100%;
-            }
+            0% { background-position: -100%; }
+            100% { background-position: 100%; }
         }
-        
-        header h1, header span {
+
+        header h1 {
             margin: 0;
-            position: relative;
-            display: inline-block;
-            font-family: 'Raleway', sans-serif;
-            font-size: 64px; 
-            color: #ffffff; 
-            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.878), transparent);
-            background-repeat: no-repeat;
+            font-size: 52px;
+            line-height: 1.1;
+            color: #ffffff;
+            background: linear-gradient(120deg, #ffffff 40%, rgba(255, 255, 255, 0.55) 50%, #ffffff 60%);
             background-size: 200%;
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: shine 2s infinite;
+            animation: shine 4s infinite linear;
         }
-        
-        header span {
-            font-size: 24px;
+
+        header .title {
+            display: block;
+            margin-top: 8px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 20px;
+            color: #d5dde4;
         }
-        
+
         header #profile img {
-            width: 150px;
-            height: 150px;
+            width: 140px;
+            height: 140px;
             border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-color);
         }
-        
+
+        /* ---------- Nav ---------- */
         nav {
             background: var(--primary-color);
-            color: #ffffff;
             text-align: center;
-            padding: 10px 0;
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
-        
+
         nav a {
             color: #ffffff;
-            text-decoration: none;
             text-transform: uppercase;
-            font-size: 16px;
-            margin: 0 15px;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            margin: 0 12px;
+            display: inline-block;
+            padding: 4px 0;
         }
-        
-        nav .highlight, nav .current a {
-            color: var(--accent-color);
-            font-weight: bold;
-        }
-        
-        nav a:hover {
-            color: var(--accent-color);
-            font-weight: bold;
-        }
-        
-        #showcase {
-            min-height: 400px;
-            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1015&q=80') no-repeat center center/cover;
-            text-align: center;
-            color: #ffffff;
-        }
-        
-        #showcase h1 {
-            margin-top: 100px;
-            font-family: 'Raleway', sans-serif;
-            font-size: 55px;
-        }
-        
-        #showcase h1 span {
-            display: block;
-            color: #FF6347; 
-            font-family: 'Raleway', sans-serif;
-            font-size: 32px; 
-        }
-        
-        #showcase p {
-            font-size: 20px;
-            font-family: 'Raleway', sans-serif;
-            color: #32CD32; 
-        }
-        
-        #boxes {
-            margin-top: 20px;
-        }
-        
-        #boxes .box {
-            width: 100%;
-            padding: 10px;
-            text-align: center;
-            background-color: #ffffff;
-            margin: 10px 0;
+
+        nav a:hover { color: var(--accent-color); text-decoration: none; }
+
+        nav .contact-button {
+            background-color: var(--accent-color);
+            padding: 4px 14px;
             border-radius: 5px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease-in-out;
-            color: var(--text-color); 
+            font-weight: 700;
         }
-        
-        #boxes .box:hover {
-            transform: translateY(-5px);
+
+        nav .contact-button:hover { background-color: var(--accent-dark); color: #ffffff; }
+
+        /* ---------- Showcase ---------- */
+        #showcase {
+            background: linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.62)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80') no-repeat center center / cover;
+            color: #ffffff;
+            text-align: center;
+            padding: 90px 0 80px;
         }
-        
-        #boxes .box img, #boxes .box i {
-            width: 90px;
-            filter: invert(45%) sepia(36%) saturate(2281%) hue-rotate(341deg) brightness(100%) contrast(89%);
+
+        #showcase h2 {
+            margin: 0 0 14px;
+            font-size: 46px;
+            line-height: 1.15;
+            font-family: 'Raleway', sans-serif;
         }
-        
+
+        #showcase .lead {
+            font-size: 20px;
+            max-width: 760px;
+            margin: 0 auto 18px;
+            color: #eef2f5;
+        }
+
+        #showcase .stack {
+            font-size: 16px;
+            color: #ff8a7a;
+            margin: 0 0 28px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 22px;
+            margin: 4px 6px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            background-color: var(--accent-color);
+            border-radius: 5px;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .button:hover { background-color: var(--accent-dark); text-decoration: none; }
+
+        .button.ghost {
+            background: transparent;
+            border: 2px solid #ffffff;
+        }
+
+        .button.ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+        /* ---------- Sections ---------- */
+        section.card {
+            background-color: var(--card);
+            margin: 28px 0;
+            padding: 28px 32px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+        }
+
+        section.card h2 {
+            margin: 0 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-color);
+            font-family: 'Roboto', sans-serif;
+            font-size: 28px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        section.card h2 i { color: var(--accent-color); font-size: 24px; }
+
+        section h3 {
+            font-family: 'Roboto', sans-serif;
+            margin: 0 0 6px;
+            color: var(--primary-color);
+        }
+
+        .muted { color: var(--muted); }
+
+        /* ---------- Selected work grid ---------- */
+        .work-intro { margin-top: 0; }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .work-item {
+            border: 1px solid #e3e8ec;
+            border-top: 4px solid var(--accent-color);
+            border-radius: 6px;
+            padding: 18px 20px;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+
+        .work-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+        }
+
+        .work-item .icon {
+            font-size: 26px;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+        }
+
+        .work-item .tag {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .work-item p { margin: 0 0 10px; }
+
+        .work-item .result {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        /* ---------- Skills ---------- */
+        .skill-group { margin-bottom: 16px; }
+
+        .skill-group h3 { font-size: 17px; margin-bottom: 8px; }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .chip {
+            background: var(--chip);
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 14px;
+        }
+
+        /* ---------- Experience / education ---------- */
+        .entry { margin-bottom: 20px; }
+
+        .entry-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        .entry-head .dates { color: var(--muted); font-size: 15px; }
+
+        .roles { margin: 2px 0 8px; font-style: italic; }
+
+        .entry ul { margin: 6px 0 0; padding-left: 20px; }
+
+        .entry li { margin-bottom: 4px; }
+
+        .earlier { margin-top: 8px; }
+
+        .earlier p { margin: 0 0 6px; }
+
+        /* ---------- Projects ---------- */
+        .project {
+            display: flex;
+            flex-direction: row-reverse;
+            align-items: center;
+            gap: 24px;
+            border: 1px solid #e3e8ec;
+            border-radius: 6px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .project img {
+            width: 260px;
+            max-width: 100%;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+
+        .project .description { flex: 1; }
+
+        .project p { margin: 0 0 10px; }
+
+        details { margin: 6px 0 12px; }
+
+        summary { cursor: pointer; font-weight: 700; color: var(--primary-color); }
+
+        details ul { margin: 8px 0 0; padding-left: 20px; }
+
+        /* ---------- Contact / footer ---------- */
+        .contact-list { list-style: none; padding: 0; margin: 0; }
+
+        .contact-list li { margin-bottom: 8px; }
+
+        .contact-list i { width: 22px; color: var(--accent-color); }
+
         footer {
             padding: 20px;
-            margin-top: 20px;
             color: #ffffff;
             background-color: var(--secondary-color);
             text-align: center;
+            font-size: 14px;
         }
-        
-        section {
-            background-color: #ffffff;
-            margin: 20px 0;
-            padding: 20px;
-            border-radius: 5px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            color: var(--text-color); 
-            transition: all 0.3s ease-in-out; 
-        }
-        
-        section:hover {
-            background-color: #f0f0f0; 
-            transform: scale(1.02); 
-        }
-        
-        h2 {
-            color: #ffffff;
-            border-bottom: 2px solid var(--accent-color);
-            padding-bottom: 10px;
-            display: flex;
-            align-items: center;
-            font-family: 'Roboto', sans-serif; 
-        }
-        
-        h2 img {
-            margin-right: 10px;
-            width: 30px;
-            height: 30px;
-        }
-        
-        ul {
-            list-style-type: none;
-            padding-left: 0;
-        }
-        
-        ul li:before {
-            content: ""; 
-        }
-        
-        .key-steps ul li:before {
-            content: "\2713"; 
-            color: var(--accent-color);
-            display: inline-block;
-            width: 1em;
-            margin-left: -1em;
-        }
-        
-        a {
-            color: var(--accent-color);
-            text-decoration: none;
-        }
-        
-        a:hover {
-            text-decoration: underline;
-        }
-        
-        /* Projects Section */
-        #projects {
-            display: flex;
-            flex-direction: column; 
-        }
-        
-        #projects .project {
-            display: flex;
-            flex-direction: row-reverse; 
-            align-items: center;
-            border: 1px solid #ddd;
-            padding: 1em;
-            margin-bottom: 1em;
-            background-color: #fff;
-            color: var(--text-color);
-            transition: all 0.3s ease-in-out; 
-        }
-        
-        #projects .project:hover {
-            background-color: #f0f0f0; 
-            transform: scale(1.02); 
-        }
-        
-        #projects .project img {
-            width: 300px; 
-            height: auto;
-            object-fit: cover; 
-            margin-left: 20px;
-        }
-        
-        #projects .project .description {
-            flex: 1;
-        }
-        
-        #projects .project .description h3 {
-            margin-top: 0;
-            margin-bottom: 10px;
-        }
-        
-        #projects .project .description p {
-            margin-bottom: 10px;
-        }
-        
-        .button {
-            display: inline-block;
-            padding: 10px 20px;
-            font-size: 16px;
-            font-weight: bold;
-            color: #fff;
-            background-color: var(--accent-color);
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
-            transition: background-color 0.3s ease-in-out;
-        }
-        
-        .button:hover {
-            background-color: #c0392b; 
-        }
-        
-        /* Media query for smaller screens */
+
+        /* ---------- Small screens ---------- */
         @media (max-width: 768px) {
-            #projects .project {
-                flex-direction: column; 
-                text-align: center;
-            }
-        
-            #projects .project img {
-                width: 100%; 
-                height: auto;
-                margin: 20px 0 0 0; 
-            }
-        
-            #projects .project .description {
-                padding: 0 10px; 
-            }
-        }
-        
-        /* Additional media query for very small screens */
-        @media (max-width: 480px) {
-            #projects .project img {
-                width: 100%; /* Ensure project images are responsive */
-                height: auto;
-                margin: 10px 0 0 0; /* Adjust margin for smaller spacing */
-            }
-        }
-        
-        .projects {
-            margin-bottom: 2em; 
-        }
-        
-        .project {
-            display: flex;
-            flex-direction: row-reverse; 
-            align-items: center;
-            border: 1px solid #ddd;
-            padding: 1em;
-            margin-bottom: 1em;
-            background-color: #fff;
-            transition: all 0.3s ease-in-out; 
-        }
-        
-        .project:hover {
-            background-color: #e4dfdf; 
-            transform: scale(1.02); 
-        }
-        
-        .project img {
-            width: 300px; 
-            height: auto;
-            object-fit: cover; 
-            margin-left: 20px; 
-        }
-        
-        .project div {
-            flex: 1;
-        }
-        
-        .project h3 {
-            margin-top: 0;
-            margin-bottom: 10px;
-            font-family: 'Roboto', sans-serif; 
-        }
-        
-        .project p {
-            margin-bottom: 10px;
-            font-family: 'Raleway', sans-serif; 
-        }
-        
-        .button {
-            display: inline-block;
-            padding: 10px 20px;
-            font-size: 16px;
-            font-weight: bold;
-            color: #fff;
-            background-color: var(--accent-color);
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
-            transition: background-color 0.3s ease-in-out;
-        }
-        
-        .button:hover {
-            background-color: #c0392b; 
-        }
-        
-        .key-steps {
-            margin-top: 1em;
-        }
-        
-        .key-steps h3 {
-            margin-top: 0;
-            font-family: 'Raleway', sans-serif;
-        }
-        
-        .key-steps ul {
-            padding-left: 1.5em;
-            font-family: 'Raleway', sans-serif; 
-        }
-        
-        /* Media query for smaller screens */
-        @media (max-width: 768px) {
-            .project {
-                flex-direction: column; 
-                text-align: center;
-            }
-        
-            .project img {
-                width: 100%; 
-                height: auto;
-                margin: 20px 0 0 0; 
-            }
-        
-            .project div {
-                padding: 0 10px; 
-            }
-        }
-        
-        /* Additional media query for very small screens */
-        @media (max-width: 480px) {
-            .project img {
-                width: 100%; 
-                height: auto;
-                margin: 10px 0 0 0; 
-            }
-        }
-        
-        .contact-button {
-            background-color: #ff0000; 
-            color: #ffffff; 
-            padding: 10px 20px;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
-            animation: pulse 2s infinite; 
-        }
-        
-        .contact-button:hover {
-            background-color: #cc0000; 
-            transform: scale(1.1); 
-        }
-        
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-                box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
-            }
-            70% {
-                transform: scale(1.1);
-                box-shadow: 0 0 15px 15px rgba(255, 0, 0, 0);
-            }
-            100% {
-                transform: scale(1);
-                box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
-            }
-        }
-        
-        /* Media query for iPhone screens */
-        @media (max-width: 480px) {
-            header #profile img {
-                margin-left: -20px; 
-            }
+            header .container { flex-direction: column-reverse; text-align: center; }
+            header h1 { font-size: 38px; }
+            #showcase h2 { font-size: 32px; }
+            nav a { margin: 0 6px; font-size: 13px; }
+            section.card { padding: 22px 20px; }
+            .project { flex-direction: column; }
+            .project img { width: 100%; }
         }
     </style>
-
 </head>
 <body>
-    <header>
+    <header id="home">
         <div class="container">
-            <div class="name-and-title" style="font-family: 'Raleway', sans-serif;">
-                <h1>Thank You For Visiting!</h1>
-                <span></span>
+            <div class="name-and-title">
+                <h1>Kenneth R. Condit</h1>
+                <span class="title">Solutions Architect · Business Systems &amp; Microsoft Power Platform</span>
             </div>
             <div id="profile">
-                <!-- Placeholder for profile picture -->
-                <img src="images/ProfilePic.jpeg" alt="Profile Picture">
+                <img src="images/ProfilePic.jpeg" alt="Kenneth R. Condit">
             </div>
         </div>
     </header>
+
     <nav>
         <div class="container">
-            <a href="#home">Home</a>
             <a href="#about">About</a>
+            <a href="#work">Work</a>
             <a href="#skills">Skills</a>
             <a href="#experience">Experience</a>
             <a href="#education">Education</a>
             <a href="#projects">Projects</a>
-            <a href="#contact" class="contact-button">Contact</a> 
-         </div>
-    </nav> 
+            <a href="#contact" class="contact-button">Contact</a>
+        </div>
+    </nav>
 
     <section id="showcase">
         <div class="container">
-            <h1><Br>Kenneth R. Condit<br></h1><h2>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Information and Decision Systems | AI/ML | Data Engineering | Supply Chain Logistics | Operations Management | Business Analytics</Br></h2>
-                <span style="color: #fbfcff;"></span>
-            <p><em style="color: #ffffff;"></em></b></p>
+            <h2>From blank page to production system.</h2>
+            <p class="lead">I define the problem, redesign the process, model the data, and build the solution, then make sure the people doing the work actually use it.</p>
+            <p class="stack">Dataverse · Power Automate · Power BI · Teams &amp; SharePoint · SAP · Salesforce · AI Enablement</p>
+            <a href="#work" class="button">See my work</a>
+            <a href="#contact" class="button ghost">Get in touch</a>
         </div>
     </section>
 
     <div class="container">
-       
-<section id="about">
-    <h2 style="color: black;">
-        <img src="https://cdn-icons-png.flaticon.com/512/1256/1256654.png" alt="About Icon">About Me</h2>
-            
-            <p><b></b>
 
-<b>Hello! My name is Kenneth Condit, and I am proud to share my story of growth and perseverance. I began my career in the warehouse, working hard performing essential roles like repacking, selecting, and cycle counting inventory. By being determined and hardworking, I earned the trust of my boss to lead new responsibilities. As the workload grew I was empowered to build a team around me to assist. This team quickly became several co-workers and within three years, we expanded to over 20 employees. My focus shifted from doing the work myself, to coordinating, leading, and developing the team. My hard work and self-motivation payed off by successfully assembling the operations department. </br> </b> 
-
-<b>Three years ago, I made the difficult decision to leave my career as an operations manager. I decided to pursue my lifelong education goals with the hopes of re-positioning myself for a more impactful future. </br>Today, I am passionate about continuous life learning and studying how emerging technologies are transforming industries. By combining my practical experience with cutting-edge knowledge, I aim to drive innovation and have a meaningful impact on the next businesses I serve.</b>
-
-<b></br>Outside of work, I value fitness, fishing, family time, and being my best self. I am excited about the anticipated opportunities I'll have to contribute to an organization ready for growth.</b>
-
-<b>Thank you for visiting my profile!</b></p>
+        <section id="about" class="card">
+            <h2><i class="fa-solid fa-user"></i>About Me</h2>
+            <p>I take business problems from blank page to production system, and I own every step in between: defining the problem, redesigning the process, modeling the data, and building the solution.</p>
+            <p>My career started on a warehouse floor, repacking, selecting, and cycle counting. Over twenty-plus years I worked my way up to running distribution operations. At Rastelli Foods I built an operations department from 5 people to more than 25. At US Foods I led a unionized team of 70+ and served as the team's systems lead and credits analyst.</p>
+            <p>In 2022 I stepped away to finish my education, and I earned a B.S. in Information Systems and Business Analytics, summa cum laude. I joined DWK Life Sciences as a pricing intern in July 2025. On day one, my boss asked me to build a database. That request became a quote-to-contract platform, and more systems followed.</p>
+            <p>Outside of work, I value fitness, fishing, and time with my family.</p>
         </section>
 
-       
-    <section id= "projects" class="projects">  
-    <div class="project">
-        <img src="images/h-heyerlein-ndja2LJ4IcM-unsplash.jpg" alt="Project 1 Image"> <!-- Replace with your Project 1 image path -->
-        <div>
-            <h3>Unsupervised Machine Learning - Predicting Myopia (Nearsightedness)</h3>
-            <p>Through application of unsupervised machine learning techniques, the myopia dataset reveals three distinct clusters, offering profound insights into patient segmentation. This clustering was achieved through the implementation of principal component analysis (PCA), a powerful dimensionality reduction method. Utilizing two principal components, the model captures 38% of the dataset's variance, providing a substantial representation of the underlying data structure. Expanding to three principal components increases the captured variance to 47.24%, offering a more comprehensive view of the dataset's inherent patterns. The analysis unveils clear and significant groupings of patient characteristics within the dataset, suggesting distinct subpopulations or phenotypes related to myopia.</p>
-            <a href="https://github.com/krc31182/Unsupervised-Machine-Learning" class="button" target="_blank">View on GitHub</a>
-        </div>
-    </div>
-    <div class="key-steps">
-        <h3>Key Steps Taken</h3>
-        <ul>
-            <li>Data Preprocessing: The dataset was cleaned and standardized to remove any biases before applying machine learning algorithms.</li>
-            <li>Dimensionality Reduction: PCA (Principal Component Analysis) was used to reduce the number of features while preserving 90% of the data variance.</li>
-            <li>Cluster Analysis: K-means clustering was performed to identify potential clusters in the data. An elbow plot was used to determine the optimal number of clusters.</li>
-            <li>Visualization: t-SNE was applied to visualize the dimensionality reduction and inspect the distinctness of clusters.</li>
-        </ul>
-    </div>
-</section>
+        <section id="work" class="card">
+            <h2><i class="fa-solid fa-layer-group"></i>Selected Work at DWK Life Sciences</h2>
+            <p class="work-intro muted">Each system below started as a business problem. I designed the process, the data model, and the technical solution, then built and delivered it.</p>
+            <div class="work-grid">
+                <div class="work-item">
+                    <div class="icon"><i class="fa-solid fa-file-signature"></i></div>
+                    <h3>Quote-to-contract platform</h3>
+                    <span class="tag">Dataverse · Power Automate · Teams · SharePoint · Salesforce · Live since June 2026</span>
+                    <p>A rebated special pricing system that brings quotes in from Salesforce, checks prices against cost, routes approvals, and generates contracts automatically.</p>
+                    <p class="result">Renewals close 4 weeks faster; about 6 hours a week of manual work gone.</p>
+                </div>
+                <div class="work-item">
+                    <div class="icon"><i class="fa-solid fa-sitemap"></i></div>
+                    <h3>Executive project portfolio system</h3>
+                    <span class="tag">Dataverse · model-driven app · Power Automate · Forms · Teams · SharePoint</span>
+                    <p>A governance model for strategic projects, and the system that runs it: proposals, sponsor approval, activation, recurring updates, and health tracking across five dimensions.</p>
+                    <p class="result">Automated SteerCo decks save project owners about 5 hours a month.</p>
+                </div>
+                <div class="work-item">
+                    <div class="icon"><i class="fa-solid fa-check-double"></i></div>
+                    <h3>Contract renewal at scale</h3>
+                    <span class="tag">Data reconciliation · Dataverse</span>
+                    <p>Led the annual renewal, reconciling every contract-item line and recovering claim history lost to a legacy numbering mismatch.</p>
+                    <p class="result">About 6,700 lines at zero variance; every revenue-bearing line renewed.</p>
+                </div>
+                <div class="work-item">
+                    <div class="icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Margin and rebate reporting</h3>
+                    <span class="tag">Power BI</span>
+                    <p>Monthly executive reporting on special-pricing sales, contract usage, line-level margin, and rebates.</p>
+                    <p class="result">Updated monthly for executive review.</p>
+                </div>
+                <div class="work-item">
+                    <div class="icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Quote acceleration</h3>
+                    <span class="tag">SAP · in progress</span>
+                    <p>Measured a 15-minute-per-line baseline, then shipped a tool that cuts SAP screen navigation. Next up: rules-based quoting.</p>
+                    <p class="result">Handling time cut in half; about 6 analyst hours back every day.</p>
+                </div>
+                <div class="work-item">
+                    <div class="icon"><i class="fa-solid fa-robot"></i></div>
+                    <h3>Platform and AI adoption</h3>
+                    <span class="tag">Power Platform · Teams · SharePoint · enterprise AI agents</span>
+                    <p>Introduced Power Platform as a company capability, and leading the company's adoption of AI tools, including customizing and deploying enterprise AI agents.</p>
+                    <p class="result">IT now builds other projects on the platform.</p>
+                </div>
+            </div>
+        </section>
 
-<section class="projects">
-    <div class="project">
-        <img src="images/Principal_component_analysis_image1.png" alt="Project 2 Image"> <!-- Replace with your Project 2 image path -->
-        <div>
-            <h3>Amazon Reviews - Lifestyles Healthcare Customer Sentiment Analysis</h3>
-            <p>LifeStyles Healthcare aimed to deepen their understanding of customer sentiment and product performance by analyzing product reviews from their Amazon.com pages. To move beyond traditional star ratings, the team implemented sentiment analysis to gain more nuanced insights. This analysis enabled them to predict star ratings based on review text, address customer concerns, and identify impactful keywords for marketing campaigns. The team started by cleaning and organizing the data before creating word clouds and bigrams to visualize commonly used positive and negative terms. Key findings included "good" as the most frequent positive word and "break" as the most common negative term. Additionally, "great product" was identified as the top positive bigram, while "allergic reaction" emerged as the leading negative bigram. These insights were leveraged by the marketing team to enhance Amazon digital campaigns and address product issues. Further analysis involved identifying top- and bottom-performing items to derive actionable strategies for improvement.</p>
-            <a href="https://github.com/krc31182/Amazon-Reviews" class="button" target="_blank">View on GitHub</a>
-        </div>
-    </div>
-    <div class="key-steps">
-        <h3>Key Steps Taken</h3>
-        <ul>
-            <li>Data Cleaning and Organization.</li>
-            <li>Prepared web-scraped Amazon review data for analysis by cleaning and structuring it in a Jupyter notebook.</li>
-            <li>Created word cloud visualizations with Python to identify the most frequently used words in positive and negative reviews.</li>
-            <li>Generated bigrams to analyze common word pairings for positive and negative feedback.</li>
-            <li>Identified top and bottom-performing items to derive insights for improving underperforming products.</li>
-            <li>Split data into training and testing sets.</li>
-            <li>Resampled the data to address skewness in review star distribution.</li>
-            <li>Vectorized the data to optimize processing for machine learning models.</li>
-            <li>Tested several machine learning models.</li>
-            <li>Neural Network: 85% accuracy.</li>
-            <li>Logistic Regression: 87% accuracy.</li>
-            <li>Naive Bayes Classifier: 83% accuracy.</li>
-            <li>Support Vector Machine (SVM): 87% accuracy for positive reviews, 71% for negative reviews.</li>
-            <li>Determined the SVM model as the most effective for predicting review sentiment.</li>
+        <section id="skills" class="card">
+            <h2><i class="fa-solid fa-screwdriver-wrench"></i>Skills</h2>
+            <div class="skill-group">
+                <h3>Architecture</h3>
+                <div class="chips">
+                    <span class="chip">Solution design</span><span class="chip">Data modeling</span><span class="chip">Systems integration</span><span class="chip">Process re-engineering</span><span class="chip">Requirements</span><span class="chip">Dev/prod ALM</span><span class="chip">Architecture decision records</span><span class="chip">Licensing strategy</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <h3>Microsoft 365 &amp; Power Platform</h3>
+                <div class="chips">
+                    <span class="chip">Dataverse</span><span class="chip">Model-driven apps</span><span class="chip">Canvas apps</span><span class="chip">Power Automate</span><span class="chip">Power BI</span><span class="chip">Power Query</span><span class="chip">Teams</span><span class="chip">SharePoint</span><span class="chip">Forms</span><span class="chip">AI Builder</span><span class="chip">Enterprise AI agents</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <h3>Enterprise systems &amp; data</h3>
+                <div class="chips">
+                    <span class="chip">SAP quoting, costing, condition records</span><span class="chip">Salesforce integration</span><span class="chip">SQL</span><span class="chip">Python (Pandas, NumPy, Scikit-learn, TensorFlow, NLTK)</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Excel</span><span class="chip">Tableau</span><span class="chip">Git and GitHub</span><span class="chip">Dakota BFC WMS</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <h3>Leadership</h3>
+                <div class="chips">
+                    <span class="chip">Executive communication</span><span class="chip">Stakeholder management</span><span class="chip">Training and documentation</span><span class="chip">Performance coaching</span><span class="chip">Team leadership (70+)</span><span class="chip">Lean Six Sigma</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="card">
+            <h2><i class="fa-solid fa-briefcase"></i>Experience</h2>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>DWK Life Sciences · Vineland, NJ</h3>
+                    <span class="dates">July 2025 – Present</span>
+                </div>
+                <p class="roles">Pricing Systems &amp; Data Analyst (December 2025 – present) · Pricing Intern (July – December 2025)</p>
+                <p>The pricing department's de facto solutions architect, owning each solution from problem definition to production. See <a href="#work">Selected Work</a> for the systems I've built.</p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>US Foods · Swedesboro, NJ</h3>
+                    <span class="dates">March 2015 – June 2022</span>
+                </div>
+                <p class="roles">Operations Manager</p>
+                <ul>
+                    <li>Led a unionized team of 70+ in a distribution center moving 200,000+ cases a week across 60 daily routes; raised productivity (cases per man-hour) 25% with Lean Six Sigma.</li>
+                    <li>Team systems lead for Dakota BFC WMS and TruckBuilder, including leadership training.</li>
+                    <li>Credits analyst: published weekly mispick and damage numbers for selectors and drivers, and led targeted coaching for high-issue associates, reducing customer credits and product damage.</li>
+                </ul>
+            </div>
+
+            <div class="entry earlier">
+                <h3>Earlier operations career</h3>
+                <p><strong>Albert's Organics (UNFI)</strong>, Inventory Supervisor · 2013 – 2015 · inventory reporting and Lean Six Sigma waste reduction</p>
+                <p><strong>Weston Bakeries</strong>, Co-Owner, Bakery Distribution Route · 2010 – 2013</p>
+                <p><strong>Rastelli Foods</strong>, Operations Manager · 2000 – 2010 · built the operations department from 5 to 25+ staff; managed $10M+ in perishable inventory at over 98% accuracy</p>
+            </div>
+        </section>
+
+        <section id="education" class="card">
+            <h2><i class="fa-solid fa-graduation-cap"></i>Education &amp; Certifications</h2>
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>Rowan University, Rohrer College of Business</h3>
+                    <span class="dates">December 2025</span>
+                </div>
+                <p>Bachelor of Science, Information Systems and Business Analytics · <strong>Summa Cum Laude</strong></p>
+            </div>
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>Rowan College of South Jersey</h3>
+                    <span class="dates">April 2024</span>
+                </div>
+                <p>Associate in Science, Business Administration · GPA 3.64 · President's List · Business Honors Society · AICPA Member</p>
+            </div>
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>University of Pennsylvania</h3>
+                    <span class="dates">December 2022</span>
+                </div>
+                <p>Certificate in Data Science</p>
+            </div>
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>Lean Six Sigma · US Foods</h3>
+                    <span class="dates">2019</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="card">
+            <h2><i class="fa-solid fa-flask"></i>Earlier Data Science Projects</h2>
+
+            <div class="project">
+                <img src="images/h-heyerlein-ndja2LJ4IcM-unsplash.jpg" alt="Abstract data visualization">
+                <div class="description">
+                    <h3>Unsupervised Machine Learning: Predicting Myopia</h3>
+                    <p>Segmented patient data into three distinct clusters with principal component analysis and K-means. Two components captured 38% of the variance; three captured 47.24%.</p>
+                    <details>
+                        <summary>Key steps</summary>
+                        <ul>
+                            <li>Cleaned and standardized the dataset before modeling.</li>
+                            <li>Used PCA to reduce features while preserving 90% of the variance.</li>
+                            <li>Ran K-means clustering, choosing the cluster count with an elbow plot.</li>
+                            <li>Visualized the clusters with t-SNE.</li>
+                        </ul>
+                    </details>
+                    <a href="https://github.com/krc31182/Unsupervised-Machine-Learning" class="button" target="_blank" rel="noopener">View on GitHub</a>
+                </div>
+            </div>
+
+            <div class="project">
+                <img src="images/Principal_component_analysis_image1.png" alt="Model results chart">
+                <div class="description">
+                    <h3>Amazon Reviews: Customer Sentiment Analysis</h3>
+                    <p>Predicted star ratings from review text for LifeStyles Healthcare and surfaced the keywords behind positive and negative reviews. Findings fed Amazon marketing campaigns and product fixes.</p>
+                    <details>
+                        <summary>Key steps</summary>
+                        <ul>
+                            <li>Cleaned and structured web-scraped review data in a Jupyter notebook.</li>
+                            <li>Built word clouds and bigrams; "great product" and "allergic reaction" led the positive and negative pairs.</li>
+                            <li>Resampled to correct skew in the star distribution, then vectorized the text.</li>
+                            <li>Tested four models: neural network (85%), logistic regression (87%), naive Bayes (83%), and SVM (87% on positive reviews, 71% on negative). SVM was the most effective.</li>
+                        </ul>
+                    </details>
+                    <a href="https://github.com/krc31182/Amazon-Reviews" class="button" target="_blank" rel="noopener">View on GitHub</a>
+                </div>
+            </div>
+
+            <div class="project">
+                <img src="images/comp_futuristic.jpeg" alt="Futuristic computer illustration">
+                <div class="description">
+                    <h3>SQL Challenge: Data Engineering at Pewlett Hackard</h3>
+                    <p>Designed a normalized PostgreSQL schema for six employee datasets, loaded them in foreign-key order, and answered business questions with SQL and Python visualizations.</p>
+                    <details>
+                        <summary>Key steps</summary>
+                        <ul>
+                            <li>Defined data types, primary keys, foreign keys, and constraints.</li>
+                            <li>Imported CSV files in dependency order to keep data integrity.</li>
+                            <li>Connected the database to Jupyter with SQLAlchemy.</li>
+                            <li>Charted salary distribution and average salary by title with Pandas and Matplotlib.</li>
+                        </ul>
+                    </details>
+                    <a href="https://github.com/krc31182/Sql-Challenge" class="button" target="_blank" rel="noopener">View on GitHub</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="card">
+            <h2><i class="fa-solid fa-envelope"></i>Contact</h2>
+            <ul class="contact-list">
+                <li><i class="fa-solid fa-envelope"></i><a href="mailto:krcondit@outlook.com">krcondit@outlook.com</a></li>
+                <li><i class="fa-solid fa-phone"></i>856-207-3304</li>
+                <li><i class="fa-brands fa-linkedin"></i><a href="https://www.linkedin.com/in/kenneth-condit/" target="_blank" rel="noopener">linkedin.com/in/kenneth-condit</a></li>
+                <li><i class="fa-brands fa-github"></i><a href="https://github.com/krc31182" target="_blank" rel="noopener">github.com/krc31182</a></li>
+                <li><i class="fa-solid fa-location-dot"></i>Blackwood, NJ</li>
             </ul>
-        </ul>
+        </section>
+
     </div>
-</section>
 
-<section class="projects">
-    <div class="project">
-        <img src="images/comp_futuristic.jpeg" alt="Project 3 Image"> <!-- Replace with your Project 3 image path -->
-        <div>
-            <h3>SQL Challenge: Data Engineering and Analysis at Pewlett Hackard</h3>
-            <p>This project demonstrates advanced data engineering and analysis techniques applied to an employee dataset. The goal was to design a database schema, execute data transformations, and extract meaningful insights using SQL. The exploration of data handling utilized data modeling, ETL processes, and data visualization techniques.
-
-                Key project highlights include creating a PostgreSQL database schema, efficiently importing CSV datasets while adhering to foreign key dependencies, and analyzing employee and departmental data to answer complex business questions. To add a visual layer of insight, the project integrates SQL results with Python-based visualizations using Pandas and Matplotlib.</p>
-            <a href="https://github.com/krc31182/Sql-Challenge" class="button" target="_blank">View on GitHub</a>
-        </div>
-    </div>
-    <div class="key-steps">
-        <h3>Key Steps Taken</h3>
-        <ul>
-        <li>Designed a relational database schema for six CSV datasets.</li>
-        <li>Defined data types, primary keys, foreign keys, and constraints to ensure data integrity.</li>
-        <li>Imported CSV files into PostgreSQL tables, adhering to dependency order for foreign keys.</li>
-        <li>Analyzed last name frequency among employees to uncover trends.</li>
-        <li>Connected the database to a Jupyter Notebook using SQLAlchemy</li>
-        <li>Created visualizations using Python and Matplotlib. The visualizations included a histogram of salary distribution and a bar chart displaying average salary by job.</li>
-        <li>Structured the project repository with clear, well-documented scripts and notebooks.</li>
-        <li>Utilized PostgreSQL for database management.</li>
-        <li>Wrote efficient SQL queries for data analysis.</li>
-        <li>Leveraged Python libraries (Pandas, Matplotlib) for data visualization and insights.</li>
-        </ul>
-    </div>
-</section>
-        <section id="skills">
-            <h2><img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" alt="Skills Icon">Skills</h2>
-            <ul>
-                <li>●
-                    Data Analysis and Visualization
-                    ●
-                    Python Programming
-                    ●
-                    SQL and NoSQL Database Management
-                    ●
-                    Machine Learning
-                    ●
-                    ETL Processes
-                    ●
-                    Microsoft Excel
-                    ●
-                    HTML and Web Design
-                    ●
-                    Big Data (Hadoop)
-                    ●
-                    Leadership and Team Management
-                    ●
-                    Operations and Supply Chain Management
-                    ●
-                    Problem-Solving
-                    ●
-                    Financial Analysis
-                    ●
-                    Communication
-                    ●
-                    Lean Six Sigma Methodology
-                    ●
-                    Version Control (Git and GitHub)
-                    ●
-                    Collective Bargaining
-                    ●
-                    HACCP Certification
-                    ●
-                    Artifical Intelligence
-                    ●
-                    Pandas
-                    ●
-                    Tableau
-                    ●
-                    Matplotlib
-                    ●
-                    Leaflet
-                    ●
-                    PostgreSQL
-                    ●
-                    MongoDB
-                    ●
-                    Access
-                    ●
-                    Neural Networks
-                    </li>
-            </ul>
-        </section>
-
-        <section id="experience">
-            <h2><img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Experience Icon">Professional Experience</h2>
-            <h3>Operations Supervisor - US Foods, Swedesboro NJ (Mar 2015 – Jun 2022)</h3>
-            <p>Led large teams and managed high-volume logistics operations of over 200,000 cases weekly on 60 delivery routes daily. Conducted financial data analysis to identify root causes of customer credits and inventory discrepancies, driving improvements in efficiency and accuracy.</p>
-
-            <h3>Inventory Supervisor - Albert's Organics (UNFI), Logan Twp. NJ (Jan 2013 – Mar 2015)</h3>
-            <p>Managed inventory control and implemented Lean Six Sigma methodologies to streamline processes and reduce waste.</p>
-
-            <h3>Co-Owner - Weston Bakeries (Feb 2010 – Oct 2013)</h3>
-            <p>Directed operations and financial management for a bakery distribution route, enhancing service delivery and business growth.</p>
-
-            <h3>Operations Manager - Rastelli Foods, Swedesboro NJ (Jun 2000 – Jan 2010)</h3>
-            <p>Oversaw supply chain logistics and warehouse management systems, coordinating international and domestic shipments to ensure timely and efficient delivery.</p>
-        </section>
-        <section id="education">
-            <h2><img src="https://cdn-icons-png.flaticon.com/512/1256/1256647.png" alt="Education Icon">Education</h2>
-            <h3>Rowan University</h3>
-            <p>Bachelor of Science, Information Systems and Business Analytics (Expected Winter 2025)</p>
-
-            <h3>Rowan College of South Jersey</h3>
-            <p>Associate of Science, Business Administration (Jan 2023 – April 2024)</p>
-            <p>Dean's List, Alpha Beta Kappa Member, AICPA member</p>
-
-            <h3>University of Pennsylvania</h3>
-            <p>Certificate in Data Science, The University of Pennsylvannia, College of Art's and Science (May 2022 – Dec 2022)</p>
-        </section>
-
-        <section id="contact">
-            <h2><img src="https://cdn-icons-png.flaticon.com/512/1256/1256655.png" alt="Contact Icon">Contact Information</h2>
-            <p>Kenneth R. Condit</p>
-            <p>Website: <a href="https://krc31182.github.io/Kenneth.Condit.Portfolio/">Kenneth Condit</a></p>
-            <p>Phone: 856-207-3304</p>
-            <p>Email: <a href="mailto:krcondit@outlook.com">krcondit@outlook.com</a></p>
-            <p>LinkedIn: <a href="https://www.linkedin.com/in/kenneth-condit/" target="_blank">Ken Condit</a></p>
-            <p>GitHub: <a href="https://github.com/krc31182" target="_blank">krc31182 (Kenneth Condit)</a></p>
-        </section>
-
-
-         -->
+    <footer>
+        © 2026 Kenneth R. Condit · Solutions Architect
+    </footer>
+</body>
+</html>
