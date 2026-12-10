@@ -9,11 +9,7 @@ Dataverse · Power Automate · Power BI · Teams & SharePoint · SAP · Salesfor
 
 ## About me
 
-I take business problems from blank page to production system, and I own every step in between: defining the problem, redesigning the process, modeling the data, and building the solution.
-
-At DWK Life Sciences, I started as a pricing intern who was asked on day one to build a database. That request grew into a quote-to-contract platform. More systems followed.
-
-Before tech, I spent over twenty years running distribution operations and leading teams of up to 70 people. That shaped how I build. A system only works if the people doing the job actually use it.
+Solutions architect who turns ambiguous, tribal-knowledge processes into governed systems people actually use. At DWK Life Sciences, sole developer and architect of a live quote-to-contract platform, an executive project portfolio governance system, and SAP quote research and evidence panel for pricing analyst use. Before that, 20+ years running large scale warehouse operations, warehouse management systems, data analysis, and leading teams of up to 70 union personnel.
 
 ## Currently
 
